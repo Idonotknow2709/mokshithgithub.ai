@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of J Mokshith Sai, Computer Science Engineering student at Vignan University." />
+  <title>J Mokshith Sai | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: rgba(20, 29, 52, .78);
+      --panel-solid: #141d34;
+      --text: #eef3ff;
+      --muted: #a8b3cc;
+      --accent: #79a8ff;
+      --accent-2: #a78bfa;
+      --line: rgba(255,255,255,.11);
+      --shadow: 0 24px 70px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(circle at 12% 8%, rgba(121,168,255,.16), transparent 30rem),
+        radial-gradient(circle at 88% 22%, rgba(167,139,250,.13), transparent 28rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: rgba(11,16,32,.78); border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .04em; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--text); }
+    .menu-btn { display: none; color: var(--text); background: transparent; border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.3fr .7fr; align-items: center; gap: 60px; padding: 82px 0 90px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 800; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.6rem); line-height: 1.03; letter-spacing: -.055em; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .hero p { max-width: 620px; color: var(--muted); font-size: 1.12rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--line); cursor: pointer; transition: .2s; font-weight: 700; }
+    .btn.primary { background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: #081022; border: 0; }
+    .btn.secondary { background: rgba(255,255,255,.04); color: var(--text); }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,.22); }
+    .hero-card { padding: 30px; border: 1px solid var(--line); border-radius: 26px; background: linear-gradient(145deg, rgba(31,45,78,.9), rgba(17,24,43,.8)); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .hero-card:before { content: ""; position: absolute; width: 210px; height: 210px; border-radius: 50%; background: rgba(121,168,255,.15); filter: blur(3px); right: -80px; top: -80px; }
+    .avatar { width: 112px; height: 112px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b1020; font-size: 2.3rem; font-weight: 900; margin-bottom: 22px; position: relative; }
+    .hero-card h2 { margin: 0 0 5px; font-size: 1.45rem; }
+    .hero-card .muted { color: var(--muted); margin: 0; }
+    .quick-info { margin-top: 25px; display: grid; gap: 13px; }
+    .quick-info div { display: flex; gap: 12px; color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
+    .quick-info b { color: var(--text); min-width: 74px; }
+    section { padding: 76px 0; }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 7px 0; letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 25px; box-shadow: 0 12px 36px rgba(0,0,0,.12); }
+    .card h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: rgba(121,168,255,.13); color: var(--accent); margin-bottom: 16px; font-size: 1.2rem; }
+    .timeline { display: grid; gap: 16px; }
+    .timeline-item { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 23px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); }
+    .date { color: var(--accent); font-weight: 800; }
+    .place { color: var(--muted); font-size: .94rem; }
+    .taglist { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .tag { border: 1px solid rgba(121,168,255,.25); background: rgba(121,168,255,.08); color: #c8d9ff; border-radius: 999px; padding: 7px 13px; font-size: .88rem; }
+    .achievement-list { display: grid; gap: 14px; }
+    .achievement { display: flex; gap: 14px; align-items: flex-start; color: var(--muted); }
+    .check { color: var(--accent); font-weight: 900; }
+    .contact-wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; }
+    .contact-link { display: block; padding: 15px 0; border-bottom: 1px solid var(--line); color: var(--muted); overflow-wrap: anywhere; }
+    .contact-link strong { display: block; color: var(--text); font-size: .9rem; margin-bottom: 3px; }
+    form { display: grid; gap: 13px; }
+    input, textarea { width: 100%; background: rgba(5,10,23,.5); border: 1px solid var(--line); color: var(--text); border-radius: 11px; padding: 13px 14px; font: inherit; outline: none; }
+    input:focus, textarea:focus { border-color: var(--accent); }
+    textarea { min-height: 125px; resize: vertical; }
+    .form-note { min-height: 24px; color: var(--accent); font-size: .9rem; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .88rem; text-align: center; }
+    .backtop { position: fixed; bottom: 22px; right: 22px; width: 44px; height: 44px; border: 0; border-radius: 14px; color: #081022; background: var(--accent); font-size: 1.2rem; cursor: pointer; display: none; box-shadow: var(--shadow); }
+    .backtop.show { display: block; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 30px; min-height: auto; padding-top: 65px; }
+      .hero-card { max-width: 520px; }
+      .grid, .contact-wrap { grid-template-columns: 1fr; }
+      .navlinks { display: none; position: absolute; top: 72px; left: 0; right: 0; padding: 20px; background: #10182c; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .navlinks.open { display: flex; }
+      .menu-btn { display: block; }
+      .timeline-item { grid-template-columns: 1fr; gap: 7px; }
+      section { padding: 58px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container">
+      <a class="brand" href="#home">MOKSHITH<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#about">About</a><a href="#education">Education</a><a href="#skills">Strengths</a>
+        <a href="#highlights">Highlights</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Computer Science Engineering Student</div>
+        <h1>Hello, I'm<br><span>J Mokshith Sai.</span></h1>
+        <p>I'm a B.Tech CSE student at Vignan University, a quick learner and team player interested in building my programming knowledge and growing through new learning opportunities.</p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Get in touch <span>↗</span></a>
+          <a class="btn secondary" href="#education">Explore my journey ↓</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="avatar" aria-label="Initials JS">JS</div>
+        <h2>J Mokshith Sai</h2>
+        <p class="muted">B.Tech — Computer Science & Engineering</p>
+        <div class="quick-info">
+          <div><b>University</b><span>Vignan University</span></div>
+          <div><b>Location</b><span>Tenali, Guntur, Andhra Pradesh</span></div>
+          <div><b>Email</b><span>vustudent4057@gmail.com</span></div>
+          <div><b>Phone</b><span>6302049554</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="about">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">A little about me</div><h2>Learning, growing, improving.</h2><p>A student profile built around curiosity, collaboration and continuous learning.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">✦</div><h3>My approach</h3><p>I enjoy learning new concepts, working with others and approaching challenges with a problem-solving mindset.</p></article>
+          <article class="card"><div class="icon">⌘</div><h3>Current learning</h3><p>Currently learning the C programming language as part of my programming journey at Vignan University.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Academic background</div><h2>Education</h2><p>My educational journey as listed in my resume.</p></div>
+        <div class="timeline">
+          <article class="timeline-item"><div class="date">2026 – 2030</div><div><h3>B.Tech — Computer Science & Engineering</h3><div class="place">Vignan University · Guntur</div></div></article>
+          <article class="timeline-item"><div class="date">2024 – 2026</div><div><h3>Intermediate</h3><div class="place">NRI · Tenali</div></div></article>
+          <article class="timeline-item"><div class="date">2023 – 2024</div><div><h3>SSC</h3><div class="place">Nehru Nikaten · Tenali</div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">What I bring</div><h2>Strengths & languages</h2><p>Personal strengths and languages mentioned in my resume.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">◎</div><h3>Personal strengths</h3>
+            <div class="taglist"><span class="tag">Quick Learner</span><span class="tag">Team Player</span><span class="tag">Problem Solving</span><span class="tag">Communication Skills</span></div>
+          </article>
+          <article class="card"><div class="icon">文</div><h3>Languages</h3>
+            <div class="taglist"><span class="tag">English</span><span class="tag">Telugu</span><span class="tag">Hindi</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="highlights">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Experience beyond class</div><h2>Achievements & activities</h2><p>Participation and involvement in college activities.</p></div>
+        <div class="grid">
+          <article class="card"><div class="icon">✧</div><h3>Coders Club Orientation</h3><p>Participated in the college Orientation Program in the Coders Club.</p></article>
+          <article class="card"><div class="icon">♧</div><h3>College Club Activities</h3><p>Active member of college club activities.</p></article>
+          <article class="card"><div class="icon">★</div><h3>College Events</h3><p>Participated in college events and student activities.</p></article>
+          <article class="card"><div class="icon">▤</div><h3>Certification</h3><p>MS Office certification from INFORMATICS.</p></article>
+        </div>
+        <div class="section-head" style="margin-top:42px"><div class="eyebrow">Courses</div><h2>What I'm learning</h2></div>
+        <div class="timeline">
+          <article class="timeline-item"><div class="date">2026 – 2027</div><div><h3>Programming Languages — C (Learning)</h3><div class="place">Vignan · Guntur</div></div></article>
+          <article class="timeline-item"><div class="date">2023 – 2024</div><div><h3>MS Office</h3><div class="place">INFORMATICS · Tenali</div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container reveal">
+        <div class="section-head"><div class="eyebrow">Let's connect</div><h2>Contact me</h2><p>Have an opportunity, question or idea? Feel free to reach out.</p></div>
+        <div class="contact-wrap">
+          <div class="card">
+            <a class="contact-link" href="mailto:vustudent4057@gmail.com"><strong>Email</strong>vustudent4057@gmail.com</a>
+            <a class="contact-link" href="tel:+916302049554"><strong>Phone</strong>+91 6302049554</a>
+            <div class="contact-link"><strong>Location</strong>Tenali, Guntur, Andhra Pradesh</div>
+          </div>
+          <div class="card">
+            <h3>Send a message</h3>
+            <p style="margin-bottom:17px">This form opens your email app with your message ready to send.</p>
+            <form id="contactForm">
+              <input id="senderName" type="text" placeholder="Your name" required />
+              <input id="senderEmail" type="email" placeholder="Your email" required />
+              <textarea id="senderMessage" placeholder="Your message..." required></textarea>
+              <button class="btn primary" type="submit">Prepare email ↗</button>
+              <div class="form-note" id="formNote" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container">© <span id="year"></span> J Mokshith Sai · Personal Portfolio</div></footer>
+  <button class="backtop" id="backTop" aria-label="Back to top">↑</button>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const backTop = document.getElementById('backTop');
+    window.addEventListener('scroll', () => backTop.classList.toggle('show', window.scrollY > 500));
+    backTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const email = document.getElementById('senderEmail').value.trim();
+      const message = document.getElementById('senderMessage').value.trim();
+      const subject = encodeURIComponent('Portfolio enquiry from ' + name);
+      const body = encodeURIComponent('Name: ' + name + '\\nEmail: ' + email + '\\n\\n' + message);
+      document.getElementById('formNote').textContent = 'Opening your email app…';
+      window.location.href = 'mailto:vustudent4057@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
